@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sobre mí – Agustín Avendaño</title>
+  <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="container">
+
+   
+    <header class="header">
+      <h1>AGUSTÍN AVENDAÑO GONZÁLEZ</h1>
+      <p>Diseñador Gráfico & Web</p>
+    </header>
+
+    
+    <nav class="nav">
+      <a href="index.html">Portafolio</a>
+      <a href="about.html" class="active">Sobre mí</a>
+    </nav>
+
+    
+    <section class="gallery">
+      <div class="gallery-grid" style="grid-template-columns: 1fr;">
+        <article style="background:#fff;border:1px solid #e8e8e8;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.04);padding:1.25rem;">
+          <h2 style="font-size:1.35rem;margin-bottom:.5rem;font-weight:600;">Sobre mí</h2>
+          <p style="margin-bottom:.5rem;">Soy Agustín, estudiante de Diseño en la UC. Me interesan el diseño digital, la experiencia de usuario (UX/UI) y el diseño visual orientado a productos reales.</p>
+          <p style="margin-bottom:.5rem;">Este portafolio reúne ejercicios del curso Introducción al Desarrollo Web desde el Diseño. Los proyectos están hechos con HTML, CSS y JavaScript, y algunos usan bibliotecas como p5.js y Chart.js.</p>
+          <p>Más abajo incluyo un gráfico con mi progresión a lo largo del tiempo.</p>
+
+          
+          <canvas id="evolucion" height="140" style="margin-top:1rem;"></canvas>
+        </article>
+      </div>
+    </section>
+
+    
+    <footer class="footer">
+      <p>© 2025 Agustín Avendaño. Todos los derechos reservados.</p>
+      <div class="social-links">
+        <a href="#">Behance</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+   
+    const fechas = ["Ago 22", "Ago 29", "Sep 05", "Sep 12", "Sep 26", "Oct 03"];
+
+    const avance = [5, 10, 30, 58, 62, 78]; 
+
+    new Chart(document.getElementById("evolucion"), {
+      type: "line",
+      data: {
+        labels: fechas,
+        datasets: [{
+          label: "Progresión en el tiempo",
+          data: avance,
+          tension: 0.25,
+          borderWidth: 2,
+          borderColor: "rgba(31,111,235,1)",
+          backgroundColor: "rgba(31,111,235,.12)",
+          pointRadius: 3,
+          pointBackgroundColor: "rgba(31,111,235,1)",
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: true } },
+        scales: {
+          y: {
+            suggestedMin: 0,
+            suggestedMax: 100,
+            ticks: { stepSize: 10 }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
